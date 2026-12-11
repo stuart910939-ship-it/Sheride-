@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheRide - Passenger</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff5f8;color:#29232a}
+header{background:#e83e78;color:white;padding:22px;border-radius:0 0 22px 22px}
+header h2{margin:0}
+header p{margin:7px 0 0}
+.container{padding:18px}
+.card{background:white;padding:18px;border-radius:17px;margin-bottom:16px;box-shadow:0 3px 12px #0000000d}
+h3{margin-top:0}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{border:0;background:#e83e78;color:white;padding:14px;border-radius:10px;width:100%;font-size:16px;font-weight:bold}
+.map{height:175px;background:#f1e7ec;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#806574;text-align:center}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick button{background:#fff0f5;color:#d72d69;border:1px solid #f5c5d6}
+nav{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;justify-content:space-around;padding:13px 4px;box-shadow:0 -2px 12px #0001}
+nav span{font-size:12px;text-align:center}
+main{padding-bottom:80px}
+</style>
+</head>
+<body>
+<header>
+<h2>SheRide ♡</h2>
+<p>Safe rides, made for women.</p>
+</header>
+<main class="container">
+<div class="card">
+<h3>Where are you going?</h3>
+<div class="map">📍 Map will appear here</div>
+<input id="pickup" placeholder="📍 Enter pickup location">
+<input id="destination" placeholder="🏁 Enter destination">
+<button onclick="bookRide()">Find a Ride</button>
+</div>
+
+<div class="card">
+<h3>Quick Access</h3>
+<div class="quick">
+<button onclick="showMessage('My Rides')">My Rides</button>
+<button onclick="showMessage('Ride History')">Ride History</button>
+<button onclick="showMessage('My Profile')">My Profile</button>
+<button onclick="showMessage('Help & Support')">Help & Support</button>
+</div>
+</div>
+
+<div class="card">
+<h3>Safety First ♡</h3>
+<p>Travel with confidence. Your safety matters to us.</p>
+</div>
+</main>
+<nav>
+<span>🏠<br>Home</span>
+<span>🚕<br>My Rides</span>
+<span>📋<br>History</span>
+<span>👤<br>Profile</span>
+</nav>
+<script>
+function bookRide(){
+let p=document.getElementById('pickup').value.trim();
+let d=document.getElementById('destination').value.trim();
+if(!p||!d){alert('Please enter pickup and destination');return;}
+alert('Ride booking interface will be connected next!');
+}
+function showMessage(name){
+alert(name+' section will be connected next!');
+}
+</script>
+</body>
+</html>
