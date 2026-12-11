@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SheRide</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff5f9;
+ color:#302631;
+}
+header{
+ background:#e94f91;
+ color:white;
+ padding:22px;
+ border-radius:0 0 24px 24px;
+}
+header h1{margin:0;font-size:30px}
+main{padding:16px}
+.card{
+ background:white;
+ padding:20px;
+ margin:14px 0;
+ border-radius:18px;
+ box-shadow:0 3px 12px #e9d6df;
+}
+h2{color:#df4386}
+input,select{
+ width:100%;
+ padding:14px;
+ margin:8px 0 15px;
+ border:1px solid #ddd;
+ border-radius:10px;
+ font-size:15px;
+}
+label{font-weight:bold;font-size:14px}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:12px;
+ background:#e94f91;
+ color:white;
+ font-size:16px;
+ margin-top:10px;
+}
+.dark{background:#342b38}
+.back{background:#777}
+.hidden{display:none}
+.notice{
+ background:#fff0f6;
+ padding:12px;
+ border-radius:10px;
+ font-size:13px;
+ line-height:1.5;
+}
+.result{
+ color:#e94f91;
+ font-weight:bold;
+ text-align:center;
+ margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>♥ SheRide</h1>
+<p>Safe Rides. Women Together.</p>
+<p>📍 Bilaspur, Chhattisgarh</p>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home">
+
+<div class="card">
+<h2>Welcome to SheRide!</h2>
+<p>महिलाओं के लिए सुरक्षित यात्रा।</p>
+</div>
+
+<div class="card">
+<h2>👩 Passenger</h2>
+<p>अपना अकाउंट बनाएँ और राइड बुक करें।</p>
+<button onclick="openPage('passenger')">
+Passenger Registration
+</button>
+</div>
+
+<div class="card">
+<h2>🛵 Driver Partner</h2>
+<p>महिला ड्राइवर पार्टनर के रूप में जुड़ें।</p>
+<button class="dark" onclick="openPage('driver')">
+Driver Registration
+</button>
+</div>
+
+<div class="card">
+<h2>💰 Fare Calculator</h2>
+
+<label>Distance (KM)</label>
+<input id="distance" type="number"
+placeholder="Enter distance">
+
+<label>Vehicle</label>
+<select id="vehicle">
+<option value="10">Bike</option>
+<option value="15">Auto</option>
+<option value="20">Cab</option>
+</select>
+
+<button onclick="calculateFare()">Calculate Fare</button>
+<p id="fareResult" class="result">Estimated Fare: ₹0</p>
+</div>
+
+</section>
+
+<!-- PASSENGER REGISTRATION -->
+
+<section id="passenger" class="hidden">
+
+<div class="card">
+<h2>👩 Passenger Registration</h2>
+
+<form onsubmit="sendPassengerOtp(event)">
+
+<label>Full Name</label>
+<input id="pname" required
+placeholder="Enter your name">
+
+<label>Mobile Number</label>
+<input id="pmobile" type="tel"
+pattern="[6-9][0-9]{9}"
+maxlength="10" required
+placeholder="10 digit mobile number">
+
+<label>Email (Optional)</label>
+<input id="pemail" type="email"
+placeholder="Enter email">
+
+<label>
+<input type="checkbox" required style="width:auto">
+मैं महिला यात्री हूँ और जानकारी सही है।
+</label>
+
+<button type="submit">Send Passenger OTP</button>
+
+<div id="recaptcha-container-p" style="margin:12px 0"></div>
+
+<div id="passenger-otp-box" class="hidden">
+<label>OTP</label>
+<input id="passenger-otp"
+inputmode="numeric"
+autocomplete="one-time-code"
+maxlength="6"
+placeholder="Enter 6 digit OTP">
+
+<button type="button" onclick="verifyPassengerOtp()">
+Verify OTP & Create Account
+</button>
+</div>
+
+</form>
+
+<p class="notice">
+आपके मोबाइल पर OTP भेजा जाएगा। OTP सत्यापित होने के बाद ही Passenger registration सेव होगा।
+</p>
+</div>
+
+<button class="back" onclick="goHome()">← Back</button>
+
+</section>
+
+<!-- DRIVER REGISTRATION -->
+
+<section id="driver" class="hidden">
+
+<div class="card">
+<h2>🛵 Driver Registration</h2>
+
+<form onsubmit="sendDriverOtp(event)">
+
+<label>Full Name</label>
+<input id="dname" required
+placeholder="Enter your full name">
+
+<label>Mobile Number</label>
+<input id="dmobile" type="tel"
+pattern="[6-9][0-9]{9}"
+maxlength="10" required
+placeholder="10 digit mobile number">
+
+<label>Email (Optional)</label>
+<input id="demail" type="email"
+placeholder="Enter email">
+
+<label>Age</label>
+<input id="dage" type="number"
+min="18" max="100" required
+placeholder="Your age">
+
+<label>Vehicle Type</label>
+<select id="dvehicle">
+<option>Bike</option>
+<option>Auto</option>
+<option>Cab</option>
+</select>
+
+<label>Driving Licence Status</label>
+<select id="licence" required>
+<option value="">Select status</option>
+<option value="valid">Valid Driving Licence available</option>
+<option value="no">No Driving Licence</option>
+</select>
+
+<label>Vehicle Document Status</label>
+<select id="documents" required>
+<option value="">Select status</option>
+<option value="available">Documents available</option>
+<option value="unavailable">Documents unavailable</option>
+</select>
+
+<label>
+<input type="checkbox" required style="width:auto">
+मैं महिला हूँ, मेरी आयु 18 वर्ष या अधिक है
+और दी गई जानकारी सही है।
+</label>
+
+<button type="submit">Send Driver OTP</button>
+
+<div id="recaptcha-container-d" style="margin:12px 0"></div>
+
+<div id="driver-otp-box" class="hidden">
+<label>OTP</label>
+<input id="driver-otp"
+inputmode="numeric"
+autocomplete="one-time-code"
+maxlength="6"
+placeholder="Enter 6 digit OTP">
+
+<button type="button" onclick="verifyDriverOtp()">
+Verify OTP & Submit Application
+</button>
+</div>
+
+</form>
+
+<p class="notice">
+OTP सत्यापन के बाद आवेदन सेव होगा। ड्राइवर की पहचान,
+वैध लाइसेंस, वाहन दस्तावेज और लागू परमिट की अलग से जाँच आवश्यक होगी।
+</p>
+
+</div>
+
+<button class="back" onclick="goHome()">← Back</button>
+
+</section>
+
+<!-- SUCCESS -->
+
+<section id="success" class="hidden">
+
+<div class="card">
+<h2>🎉 Registration Received!</h2>
+<p id="successMessage"></p>
+
+<p class="notice">
+मोबाइल नंबर सत्यापित हुआ है।
+Driver आवेदन की दस्तावेज़ जाँच अलग से लंबित रहेगी।
+</p>
+
+<button onclick="goHome()">Go to Home</button>
+</div>
+
+</section>
+
+</main>
+
+<!-- FIREBASE -->
+
+<script type="module">
+
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+getAuth,
+RecaptchaVerifier,
+signInWithPhoneNumber
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+setDoc,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyDMkuTH4LaLz25ixfyyxOzr6OHk0c0qunQ",
+authDomain: "sheride-e33e9.firebaseapp.com",
+projectId: "sheride-e33e9",
+storageBucket: "sheride-e33e9.firebasestorage.app",
+messagingSenderId: "647753762393",
+appId: "1:647753762393:web:67f1551867a4a4775a1348",
+measurementId: "G-GE362X11ZB"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let passengerConfirmation = null;
+let driverConfirmation = null;
+let passengerVerifier = null;
+let driverVerifier = null;
+
+// PAGE NAVIGATION
+
+window.openPage = function(page){
+
+document.querySelectorAll("main section")
+.forEach(section=>section.classList.add("hidden"));
+
+const target=document.getElementById(page);
+
+if(target) target.classList.remove("hidden");
+
+};
+
+window.goHome = function(){
+window.openPage("home");
+};
+
+// FARE CALCULATOR
+
+window.calculateFare = function(){
+
+const km=Number(document.getElementById("distance").value);
+const rate=Number(document.getElementById("vehicle").value);
+
+if(!Number.isFinite(km)||km<=0||km>500){
+alert("Please enter distance between 0 and 500 KM");
+return;
+}
+
+const fare=Math.max(30,km*rate);
+
+document.getElementById("fareResult").innerText=
+"Estimated Fare: ₹"+fare.toFixed(0);
+
+};
+
+// MOBILE NUMBER
+
+function makePhoneNumber(id){
+
+const mobile=document.getElementById(id).value.trim();
+
+if(!/^[6-9][0-9]{9}$/.test(mobile)){
+throw new Error("कृपया सही 10 अंकों का भारतीय मोबाइल नंबर डालें।");
+}
+
+return "+91"+mobile;
+
+}
+
+// ERROR HANDLING
+
+function showFirebaseError(error){
+
+console.error("SheRide Firebase error:",error);
+
+const code=error?.code||"";
+
+const messages={
+
+"auth/invalid-phone-number":
+"मोबाइल नंबर सही नहीं है।",
+
+"auth/too-many-requests":
+"बहुत अधिक प्रयास हुए हैं। कुछ समय बाद कोशिश करें।",
+
+"auth/quota-exceeded":
+"अभी SMS सीमा पूरी हो गई है। बाद में कोशिश करें।",
+
+"auth/operation-not-allowed":
+"Firebase Console में Phone sign-in चालू करें।",
+
+"auth/unauthorized-domain":
+"इस वेबसाइट का Domain Firebase Authorized Domains में जोड़ें।",
+
+"auth/captcha-check-failed":
+"reCAPTCHA जाँच पूरी नहीं हुई। पेज रीफ्रेश करें।",
+
+"auth/invalid-verification-code":
+"OTP गलत है। सही OTP डालें।",
+
+"permission-denied":
+"Firestore Rules ने डेटा सेव करने की अनुमति नहीं दी।"
+
+};
+
+alert(messages[code]||error?.message||"कुछ गड़बड़ हुई।");
+
+}
+
+// RECAPTCHA
+
+async function createVerifier(containerId,oldVerifier){
+
+if(oldVerifier){
+try{
+await oldVerifier.clear();
+}catch(_){}
+}
+
+const container=document.getElementById(containerId);
+container.innerHTML="";
+
+return new RecaptchaVerifier(
+auth,
+containerId,
+{size:"normal"}
+);
+
+}
+
+// PASSENGER SEND OTP
+
+window.sendPassengerOtp=async function(event){
+
+event.preventDefault();
+
+try{
+
+const phone=makePhoneNumber("pmobile");
+
+passengerVerifier=await createVerifier(
+"recaptcha-container-p",
+passengerVerifier
+);
+
+passengerConfirmation=await signInWithPhoneNumber(
+auth,
+phone,
+passengerVerifier
+);
+
+document.getElementById("passenger-otp-box")
+.classList.remove("hidden");
+
+alert("Passenger OTP भेज दिया गया है।");
+
+}catch(error){
+
+showFirebaseError(error);
+
+if(passengerVerifier){
+try{await passengerVerifier.clear();}catch(_){}
+passengerVerifier=null;
+}
+
+}
+
+};
+
+// PASSENGER VERIFY OTP
+
+window.verifyPassengerOtp=async function(){
+
+try{
+
+if(!passengerConfirmation){
+throw new Error("पहले Send Passenger OTP दबाएँ।");
+}
+
+const code=document.getElementById("passenger-otp").value.trim();
+
+if(!/^[0-9]{6}$/.test(code)){
+throw new Error("6 अंकों का OTP डालें।");
+}
+
+const result=await passengerConfirmation.confirm(code);
+const user=result.user;
+
+const data={
+
+uid:user.uid,
+
+name:document.getElementById("pname").value.trim(),
+
+phone:user.phoneNumber,
+
+email:document.getElementById("pemail").value.trim()||null,
+
+role:"passenger",
+
+phoneVerified:true,
+
+createdAt:serverTimestamp()
+
+};
+
+await setDoc(doc(db,"passengers",user.uid),data);
+
+document.getElementById("successMessage").innerText=
+"Welcome "+data.name+"! आपका Passenger account बन गया है।";
+
+window.openPage("success");
+
+}catch(error){
+
+showFirebaseError(error);
+
+}
+
+};
+
+// DRIVER SEND OTP
+
+window.sendDriverOtp=async function(event){
+
+event.preventDefault();
+
+try{
+
+const age=Number(document.getElementById("dage").value);
+
+const licence=document.getElementById("licence").value;
+
+const documents=document.getElementById("documents").value;
+
+if(age<18){
+throw new Error("Driver registration के लिए आयु कम से कम 18 वर्ष होनी चाहिए।");
+}
+
+if(licence!=="valid"){
+throw new Error("Valid Driving Licence जरूरी है।");
+}
+
+if(documents!=="available"){
+throw new Error("आवश्यक वाहन दस्तावेज उपलब्ध होने चाहिए।");
+}
+
+const phone=makePhoneNumber("dmobile");
+
+driverVerifier=await createVerifier(
+"recaptcha-container-d",
+driverVerifier
+);
+
+driverConfirmation=await signInWithPhoneNumber(
+auth,
+phone,
+driverVerifier
+);
+
+document.getElementById("driver-otp-box")
+.classList.remove("hidden");
+
+alert("Driver OTP भेज दिया गया है।");
+
+}catch(error){
+
+showFirebaseError(error);
+
+if(driverVerifier){
+try{await driverVerifier.clear();}catch(_){}
+driverVerifier=null;
+}
+
+}
+
+};
+
+// DRIVER VERIFY OTP
+
+window.verifyDriverOtp=async function(){
+
+try{
+
+if(!driverConfirmation){
+throw new Error("पहले Send Driver OTP दबाएँ।");
+}
+
+const code=document.getElementById("driver-otp").value.trim();
+
+if(!/^[0-9]{6}$/.test(code)){
+throw new Error("6 अंकों का OTP डालें।");
+}
+
+const result=await driverConfirmation.confirm(code);
+const user=result.user;
+
+const data={
+
+uid:user.uid,
+
+name:document.getElementById("dname").value.trim(),
+
+phone:user.phoneNumber,
+
+email:document.getElementById("demail").value.trim()||null,
+
+age:Number(document.getElementById("dage").value),
+
+vehicleType:document.getElementById("dvehicle").value,
+
+licenceStatus:"valid",
+
+vehicleDocumentsStatus:"available",
+
+role:"driver",
+
+phoneVerified:true,
+
+applicationStatus:"pending_review",
+
+createdAt:serverTimestamp()
+
+};
+
+await setDoc(doc(db,"drivers",user.uid),data);
+
+document.getElementById("successMessage").innerText=
+"Thank you "+data.name+"! आपका Driver application प्राप्त हुआ है। दस्तावेज़ जाँच लंबित है।";
+
+window.openPage("success");
+
+}catch(error){
+
+showFirebaseError(error);
+
+}
+
+};
+
+console.log("SheRide Firebase initialized.");
+
+</script>
+
+</body>
+</html>
